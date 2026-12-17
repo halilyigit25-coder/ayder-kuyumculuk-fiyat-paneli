@@ -58,6 +58,7 @@ header{
 .clock{
   font-size:clamp(16px,1.45vw,30px);
   color:#f1d58a;
+  white-space:nowrap;
 }
 
 main{
@@ -143,6 +144,7 @@ td{
 
 .video-panel{
   min-width:0;
+  min-height:0;
   border:2px solid #b79748;
   border-radius:12px;
   overflow:hidden;
@@ -156,7 +158,7 @@ td{
   display:block;
   width:100%;
   height:100%;
-  object-fit:contain;
+  object-fit:cover;
   background:#000;
 }
 
@@ -230,6 +232,7 @@ footer{
 <aside class="video-panel">
   <video autoplay muted loop playsinline preload="auto">
     <source src="./reklam.mov" type="video/quicktime">
+    Tarayıcınız video oynatmayı desteklemiyor.
   </video>
 </aside>
 
@@ -243,9 +246,8 @@ Güncel fiyatlar otomatik yenilenir · Ayder Kuyumculuk
 const SUPABASE_URL =
 "https://hskoulicnsrdeqqdwagi.supabase.co";
 
-/* Önceki çalışan dosyandaki Publishable Key */
 const SUPABASE_KEY =
-"sb_publishable_9ONcsJU94TGz4eo1ZQ4_H_a28u5dxK";
+"sb_publishable_9ONcsJU94TGz4eo1ZQ4H_Q_a28u5dxK";
 
 const money = value => new Intl.NumberFormat("tr-TR",{
   style:"currency",
@@ -365,7 +367,7 @@ async function updatePrices(){
       row("Çeyrek Altın Kulplu","Adet fiyatı",handledQuarterBuy,0,true)
     ].join("");
 
-    }catch(error){
+  }catch(error){
     console.error("Fiyat yükleme hatası:",error);
 
     const tbody=document.getElementById("prices");
