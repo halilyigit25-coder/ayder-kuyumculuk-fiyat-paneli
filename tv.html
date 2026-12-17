@@ -8,15 +8,22 @@
 
 <style>
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0}
+
+html,body{
+  width:100%;
+  height:100%;
+  margin:0;
+}
+
 body{
   background:#080808;
   color:#f1d58a;
   font-family:Arial,sans-serif;
   overflow:hidden;
 }
+
 header{
-  height:13vh;
+  height:15vh;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -24,20 +31,44 @@ header{
   border-bottom:2px solid #b79748;
   background:linear-gradient(90deg,#080808,#17130a,#080808);
 }
+
 .brand{
   font-size:clamp(30px,3.2vw,68px);
   font-weight:900;
   letter-spacing:3px;
+  color:#f1d58a;
 }
-.owner{color:#ddd;font-size:clamp(14px,1.1vw,23px)}
-.clock{font-size:clamp(16px,1.45vw,30px)}
+
+.owner-line{
+  display:flex;
+  align-items:center;
+  gap:2vw;
+  margin-top:5px;
+}
+
+.owner,.phone{
+  color:#eee;
+  font-size:clamp(17px,1.6vw,34px);
+  font-weight:700;
+}
+
+.phone{
+  color:#e6c777;
+}
+
+.clock{
+  font-size:clamp(16px,1.45vw,30px);
+  color:#f1d58a;
+}
+
 main{
-  height:82vh;
-  padding:1.5vh 2vw;
+  height:80vh;
+  padding:1.2vh 2vw;
   display:grid;
   grid-template-columns:minmax(0,1.72fr) minmax(300px,1fr);
   gap:1.5vw;
 }
+
 .price-panel{
   min-width:0;
   border:1px solid #80672e;
@@ -45,54 +76,84 @@ main{
   overflow:hidden;
   background:#0e0d0a;
 }
-table{width:100%;height:100%;border-collapse:collapse;table-layout:fixed}
-thead{height:9%}
+
+table{
+  width:100%;
+  height:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+}
+
+thead{
+  height:9%;
+}
+
 th{
   background:#a98737;
   color:#111;
   padding:10px 8px;
-  font-size:clamp(17px,1.65vw,34px);
+  font-size:clamp(19px,1.8vw,36px);
+  font-weight:900;
 }
-th:first-child{text-align:left;width:43%;padding-left:2%}
-th:nth-child(2),th:nth-child(3){width:28.5%}
-tbody tr{height:11.375%}
+
+th:first-child{
+  text-align:left;
+  width:43%;
+  padding-left:2%;
+}
+
+th:nth-child(2),th:nth-child(3){
+  width:28.5%;
+}
+
+tbody tr{
+  height:11.375%;
+}
+
 td{
-  padding:7px 10px;
+  padding:5px 10px;
   border-bottom:1px solid #514426;
   text-align:center;
-  font-size:clamp(17px,1.55vw,32px);
+  font-size:clamp(22px,2.05vw,42px);
 }
+
 .product{
   display:flex;
   align-items:center;
-  gap:clamp(8px,1vw,18px);
+  gap:0;
   text-align:left;
 }
+
 .product img{
-  width:clamp(48px,5.3vw,105px);
-  height:clamp(48px,5.3vw,105px);
-  object-fit:contain;
-  border-radius:7px;
-  background:#fff;
-  flex:none;
+  display:none;
 }
+
 .name{
-  font-weight:bold;
-  color:#f5dda0;
-  font-size:clamp(17px,1.65vw,34px);
-  line-height:1.12;
-}
-.sub{color:#aaa;font-size:clamp(12px,1vw,20px);margin-top:6px}
-.price{font-weight:bold;color:#ffe39a;white-space:nowrap}
-.price-label{
-  display:block;
-  color:#e4c477;
-  font-size:clamp(16px,1.3vw,27px);
   font-weight:900;
-  margin-bottom:5px;
-  letter-spacing:1px;
+  color:#f5dda0;
+  font-size:clamp(19px,1.8vw,36px);
+  line-height:1.15;
 }
-.no-sale{color:#ffb4a8;font-weight:bold}
+
+.sub{
+  color:#aaa;
+  font-size:clamp(12px,1vw,20px);
+  margin-top:5px;
+}
+
+.price{
+  font-weight:900;
+  color:#ffe39a;
+  white-space:nowrap;
+  font-size:clamp(22px,2.05vw,42px);
+}
+
+.no-sale{
+  color:#ffb4a8;
+  font-weight:bold;
+  font-size:clamp(18px,1.6vw,32px);
+}
+
 .video-panel{
   min-width:0;
   border:2px solid #b79748;
@@ -103,12 +164,14 @@ td{
   align-items:center;
   justify-content:center;
 }
+
 .video-panel video{
   width:100%;
   height:100%;
   object-fit:contain;
   background:#000;
 }
+
 footer{
   height:5vh;
   display:flex;
@@ -117,33 +180,66 @@ footer{
   color:#bba568;
   font-size:clamp(12px,.9vw,18px);
 }
+
 @media(max-aspect-ratio:4/3){
   body{overflow:auto}
-  header{height:auto;min-height:90px}
+
+  header{
+    height:auto;
+    min-height:110px;
+    flex-wrap:wrap;
+  }
+
+  .brand{
+    font-size:clamp(25px,5vw,40px);
+  }
+
+  .owner-line{
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
   main{
     height:auto;
     grid-template-columns:1fr;
     grid-template-rows:auto 60vh;
   }
-  .price-panel{min-height:650px}
-  .video-panel{min-height:60vh}
-  footer{height:auto;padding:12px}
+
+  .price-panel{
+    min-height:650px;
+  }
+
+  .video-panel{
+    min-height:60vh;
+  }
+
+  footer{
+    height:auto;
+    padding:12px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <header>
   <div>
     <div class="brand">AYDER KUYUMCULUK</div>
-    <div class="owner">Aydın BALİ</div>
+    <div class="owner-line">
+      <div class="owner">Aydın BALİ</div>
+      <div class="phone">0536 410 37 00</div>
+    </div>
   </div>
+
   <div class="clock" id="clock"></div>
 </header>
 
 <main>
+
 <section class="price-panel">
 <table>
+
 <thead>
 <tr>
   <th>ÜRÜN</th>
@@ -151,27 +247,32 @@ footer{
   <th>SATIŞ</th>
 </tr>
 </thead>
+
 <tbody id="prices">
 <tr><td colspan="3">Fiyatlar yükleniyor...</td></tr>
 </tbody>
+
 </table>
 </section>
 
 <aside class="video-panel">
 <video autoplay muted loop playsinline preload="auto">
-  <source src="reklam.mov" type="video/mp4">
+  <source src="reklam.mov" type="video/quicktime">
 </video>
 </aside>
+
 </main>
 
-<footer>Güncel fiyatlar otomatik yenilenir · Ayder Kuyumculuk</footer>
+<footer>
+Güncel fiyatlar otomatik yenilenir · Ayder Kuyumculuk
+</footer>
 
 <script>
 const SUPABASE_URL =
 "https://hskoulicnsrdeqqdwagi.supabase.co";
 
-/* BURAYA ESKİ TV DOSYANDAKİ ÇALIŞAN ANAHTARI KOY */
-const SUPABASE_KEY = "sb_publishable_9ONcsJU94TGz4eo1ZQ4H_Q_a28u5dxK";
+/* Mevcut çalışan Publishable Key korunmuştur */
+const SUPABASE_KEY = "sb_publishable_9ONcsJU94TGz4eo1ZQ4H_a28u5dxK";
 
 const money = value => new Intl.NumberFormat("tr-TR",{
   style:"currency",
@@ -190,6 +291,7 @@ function clock(){
     second:"2-digit"
   });
 }
+
 clock();
 setInterval(clock,1000);
 
@@ -203,7 +305,9 @@ async function getTable(path){
       cache:"no-store"
     }
   );
+
   if(!response.ok) throw new Error("Veri okunamadı");
+
   return await response.json();
 }
 
@@ -211,33 +315,25 @@ function row(name,sub,buy,sell,image,noSale=false){
   return `<tr>
     <td>
       <div class="product">
-        <img src="${image}" alt="${name}">
         <div>
           <div class="name">${name}</div>
           <div class="sub">${sub}</div>
         </div>
       </div>
     </td>
+
     <td>
-      <span class="price-label">ALIŞ</span>
       <span class="price">${money(buy)}</span>
     </td>
+
     <td>
       ${noSale
         ? '<span class="no-sale">SATIŞ YOK</span>'
-        : '<span class="price-label">SATIŞ</span><span class="price">'+money(sell)+'</span>'
+        : '<span class="price">'+money(sell)+'</span>'
       }
     </td>
   </tr>`;
 }
-
-const images = {
-  bracelet:"https://www.guneskuyumculuk.com.tr/idea/pb/73/myassets/products/738/uclu-adana-burma-22-ayar-altin-bilezik-36-gr-26b55bba358.jpeg?revision=1748682863",
-  full:"https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=250&q=80",
-  half:"https://images.unsplash.com/photo-1610375461369-d613b564f4c4?auto=format&fit=crop&w=250&q=80",
-  quarter:"https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=250&q=80",
-  has:"https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=250&q=80"
-};
 
 async function updatePrices(){
   try{
@@ -279,19 +375,20 @@ async function updatePrices(){
     const handledQuarterBuy=handledFullBuy/4;
 
     document.getElementById("prices").innerHTML=[
-      row("22 Ayar Bilezik","Gram fiyatı",braceletBuy,braceletSell,images.bracelet),
-      row("Tam Altın – Darphane","Adet fiyatı",fullBuy,fullSell,images.full),
-      row("Yarım Altın – Darphane","Adet fiyatı",halfBuy,halfSell,images.half),
-      row("Çeyrek Altın – Darphane","Adet fiyatı",quarterBuy,quarterSell,images.quarter),
-      row("24 Ayar Has Altın","Gram fiyatı",has24Buy,has24Sell,images.has),
-      row("Tam Altın Kulplu","Adet fiyatı",handledFullBuy,0,images.full,true),
-      row("Yarım Altın Kulplu","Adet fiyatı",handledHalfBuy,0,images.half,true),
-      row("Çeyrek Altın Kulplu","Adet fiyatı",handledQuarterBuy,0,images.quarter,true)
+      row("22 Ayar Bilezik","Gram fiyatı",braceletBuy,braceletSell,""),
+      row("Tam Altın – Darphane","Adet fiyatı",fullBuy,fullSell,""),
+      row("Yarım Altın – Darphane","Adet fiyatı",halfBuy,halfSell,""),
+      row("Çeyrek Altın – Darphane","Adet fiyatı",quarterBuy,quarterSell,""),
+      row("24 Ayar Has Altın","Gram fiyatı",has24Buy,has24Sell,""),
+      row("Tam Altın Kulplu","Adet fiyatı",handledFullBuy,0,"",true),
+      row("Yarım Altın Kulplu","Adet fiyatı",handledHalfBuy,0,"",true),
+      row("Çeyrek Altın Kulplu","Adet fiyatı",handledQuarterBuy,0,"",true)
     ].join("");
 
   }catch(error){
     document.getElementById("prices").innerHTML=
       '<tr><td colspan="3">Fiyatlar alınamadı. Bağlantıyı kontrol edin.</td></tr>';
+
     console.error(error);
   }
 }
@@ -299,5 +396,6 @@ async function updatePrices(){
 updatePrices();
 setInterval(updatePrices,5000);
 </script>
+
 </body>
 </html>
