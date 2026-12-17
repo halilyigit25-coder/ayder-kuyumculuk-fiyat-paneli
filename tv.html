@@ -365,10 +365,22 @@ async function updatePrices(){
       row("Çeyrek Altın Kulplu","Adet fiyatı",handledQuarterBuy,0,true)
     ].join("");
 
-  }catch(error){
-    console.error(error);
-    document.getElementById("prices").innerHTML=
-      '<tr><td colspan="3">Fiyatlar alınamadı. Bağlantıyı kontrol edin.</td></tr>';
+    }catch(error){
+    console.error("Fiyat yükleme hatası:",error);
+
+    const tbody=document.getElementById("prices");
+    const tr=document.createElement("tr");
+    const td=document.createElement("td");
+
+    td.colSpan=3;
+    td.style.color="#ff8b7b";
+    td.style.fontSize="20px";
+    td.style.padding="20px";
+    td.style.whiteSpace="normal";
+    td.textContent="HATA: "+error.message;
+
+    tr.appendChild(td);
+    tbody.replaceChildren(tr);
   }
 }
 
