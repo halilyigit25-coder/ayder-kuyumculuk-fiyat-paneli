@@ -63,16 +63,17 @@ header{
 
 main{
   height:80vh;
-  padding:1.2vh 2vw;
+  padding:1vh 1.5vw;
   display:grid;
   grid-template-columns:minmax(0,1.72fr) minmax(300px,1fr);
-  gap:1.5vw;
+  gap:1.2vw;
 }
 
 .price-panel{
   min-width:0;
-  border:1px solid #80672e;
-  border-radius:12px;
+  min-height:0;
+  border:1px solid #b79748;
+  border-radius:10px;
   overflow:hidden;
   background:#0e0d0a;
 }
@@ -89,10 +90,13 @@ thead{height:9%}
 th{
   background:#a98737;
   color:#111;
-  padding:10px 8px;
+  padding:5px 6px;
   font-size:clamp(19px,1.8vw,36px);
   font-weight:900;
+  border-right:2px solid #080808;
 }
+
+th:last-child{border-right:0}
 
 th:first-child{
   text-align:left;
@@ -102,13 +106,19 @@ th:first-child{
 
 th:nth-child(2),th:nth-child(3){width:28.5%}
 
-tbody tr{height:11.375%}
+tbody tr{
+  height:11.375%;
+}
 
 td{
-  padding:5px 10px;
-  border-bottom:1px solid #514426;
+  padding:2px 7px;
+  border-bottom:1px solid #80672e;
+  border-right:2px solid #80672e;
   text-align:center;
+  vertical-align:middle;
 }
+
+td:last-child{border-right:0}
 
 .product{
   display:flex;
@@ -119,39 +129,36 @@ td{
 .name{
   font-weight:900;
   color:#f5dda0;
-  font-size:clamp(19px,1.8vw,36px);
-  line-height:1.15;
+  font-size:clamp(18px,1.65vw,34px);
+  line-height:1.1;
 }
 
 .sub{
   color:#aaa;
-  font-size:clamp(12px,1vw,20px);
-  margin-top:5px;
+  font-size:clamp(11px,.9vw,18px);
+  margin-top:3px;
 }
 
 .price{
   font-weight:900;
   color:#ffe39a;
   white-space:nowrap;
-  font-size:clamp(22px,2.05vw,42px);
+  font-size:clamp(20px,1.9vw,39px);
 }
 
 .no-sale{
   color:#ffb4a8;
   font-weight:bold;
-  font-size:clamp(18px,1.6vw,32px);
+  font-size:clamp(16px,1.4vw,29px);
 }
 
 .video-panel{
   min-width:0;
   min-height:0;
   border:2px solid #b79748;
-  border-radius:12px;
+  border-radius:10px;
   overflow:hidden;
   background:#000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
 }
 
 .video-panel video{
@@ -231,8 +238,7 @@ footer{
 
 <aside class="video-panel">
   <video autoplay muted loop playsinline preload="auto">
-    <source src="./reklam.mov" type="video/quicktime">
-    Tarayıcınız video oynatmayı desteklemiyor.
+    <source src="./reklam.mp4" type="video/mp4">
   </video>
 </aside>
 
@@ -299,11 +305,7 @@ function row(name,sub,buy,sell,noSale=false){
         </div>
       </div>
     </td>
-
-    <td>
-      <span class="price">${money(buy)}</span>
-    </td>
-
+    <td><span class="price">${money(buy)}</span></td>
     <td>
       ${noSale
         ? '<span class="no-sale">SATIŞ YOK</span>'
