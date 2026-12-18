@@ -180,7 +180,9 @@ td:last-child{border-right:0}
   font-size:clamp(16px,1.4vw,29px);
 }
 
+/* VİDEO ALANI */
 .video-panel{
+  position:relative;
   min-width:0;
   min-height:0;
   border:2px solid #b79748;
@@ -189,13 +191,31 @@ td:last-child{border-right:0}
   background:#000;
 }
 
-.video-panel video{
+/* Arkadaki büyütülmüş ve bulanık video */
+.video-panel .video-bg{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  filter:blur(22px) brightness(.55);
+  transform:scale(1.15);
+  z-index:1;
+}
+
+/* Öndeki orijinal video */
+.video-panel .video-main{
+  position:absolute;
+  inset:0;
   display:block;
   width:100%;
   height:100%;
   object-fit:contain;
-  object-position:center center;
-  background:#000;
+  object-position:center;
+  background:transparent;
+  z-index:2;
 }
 
 footer{
@@ -279,9 +299,17 @@ footer{
 </section>
 
 <aside class="video-panel">
-  <video autoplay muted loop playsinline preload="auto">
+
+  <!-- Arka plan videosu -->
+  <video class="video-bg" autoplay muted loop playsinline preload="auto">
     <source src="./reklam.mp4" type="video/mp4">
   </video>
+
+  <!-- Öndeki orijinal video -->
+  <video class="video-main" autoplay muted loop playsinline preload="auto">
+    <source src="./reklam.mp4" type="video/mp4">
+  </video>
+
 </aside>
 
 </main>
