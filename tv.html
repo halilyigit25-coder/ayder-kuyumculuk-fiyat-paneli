@@ -22,10 +22,78 @@ body{
   overflow:hidden;
 }
 
-https://halilyigit25-coder.github.io/ayder-kuyumculuk-fiyat-paneli/tv.html?utm_source=chatgpt.com
-  
+/* ÜST BAŞLIK */
+header{
+  position:relative;
+  height:15vh;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:1vh 3vw;
+  border-bottom:2px solid #b79748;
+  background:linear-gradient(90deg,#080808,#17130a,#080808);
 }
 
+.header-center{
+  width:100%;
+  text-align:center;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  font-family:Georgia,serif;
+  font-size:clamp(30px,3.2vw,68px);
+  font-weight:900;
+  letter-spacing:4px;
+  color:#f4d58b;
+  text-shadow:0 2px 3px #000,0 0 12px rgba(197,160,77,.35);
+}
+
+.brand::before,
+.brand::after{
+  content:"";
+  display:block;
+  width:10%;
+  max-width:130px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#c5a04d);
+}
+
+.brand::after{
+  background:linear-gradient(90deg,#c5a04d,transparent);
+}
+
+.owner-line{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:2vw;
+  margin-top:7px;
+}
+
+.owner,.phone{
+  color:#eee1c3;
+  font-size:clamp(17px,1.6vw,34px);
+  font-weight:700;
+}
+
+.phone{color:#e6c777}
+
+.clock{
+  position:absolute;
+  right:2vw;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:clamp(14px,1.15vw,25px);
+  color:#f1d58a;
+  white-space:nowrap;
+}
+
+/* ANA ALAN */
 main{
   height:80vh;
   padding:1vh 1.5vw;
@@ -71,9 +139,7 @@ th:first-child{
 
 th:nth-child(2),th:nth-child(3){width:28.5%}
 
-tbody tr{
-  height:11.375%;
-}
+tbody tr{height:11.375%}
 
 td{
   padding:2px 7px;
@@ -117,6 +183,7 @@ td:last-child{border-right:0}
   font-size:clamp(16px,1.4vw,29px);
 }
 
+/* REKLAM VİDEOSU */
 .video-panel{
   min-width:0;
   min-height:0;
@@ -131,32 +198,47 @@ td:last-child{border-right:0}
   width:100%;
   height:100%;
   object-fit:contain;
-  object-position: center center;
+  object-position:center center;
   background:#000;
 }
 
+/* ALT BİLGİ */
 footer{
   height:5vh;
   display:flex;
   align-items:center;
   justify-content:center;
-  color:#bba568;
+  text-align:center;
+  padding:0 10px;
+  color:#d3bb83;
   font-size:clamp(12px,.9vw,18px);
 }
 
+/* DAR EKRAN */
 @media(max-aspect-ratio:4/3){
   body{overflow:auto}
 
   header{
     height:auto;
     min-height:110px;
-    flex-wrap:wrap;
-    gap:10px;
+    padding:12px 10px;
   }
 
-  .brand{font-size:clamp(25px,5vw,40px)}
+  .brand{
+    font-size:clamp(25px,5vw,40px);
+    letter-spacing:2px;
+  }
+
+  .brand::before,.brand::after{width:7%}
 
   .owner-line{flex-wrap:wrap;gap:12px}
+
+  .clock{
+    position:static;
+    transform:none;
+    margin-top:8px;
+    text-align:center;
+  }
 
   main{
     height:auto;
@@ -166,7 +248,7 @@ footer{
 
   .price-panel{min-height:650px}
   .video-panel{min-height:60vh}
-  footer{height:auto;padding:12px}
+  footer{height:auto;min-height:40px;padding:12px}
 }
 </style>
 </head>
@@ -174,7 +256,7 @@ footer{
 <body>
 
 <header>
-  <div>
+  <div class="header-center">
     <div class="brand">AYDER KUYUMCULUK</div>
     <div class="owner-line">
       <div class="owner">Aydın BALİ</div>
@@ -219,7 +301,7 @@ const SUPABASE_URL =
 "https://hskoulicnsrdeqqdwagi.supabase.co";
 
 const SUPABASE_KEY =
-"sb_publishable_9ONcsJU94TGz4eo1ZQ4H_Q_a28u5dxK";
+"sb_publishable_9ONcsJU94TGz4eo1ZQ4_H_Q_a28u5dxK";
 
 const money = value => new Intl.NumberFormat("tr-TR",{
   style:"currency",
