@@ -58,7 +58,7 @@ header{
   background:linear-gradient(90deg,#c5a04d,transparent);
 }
 
-/* CANLI GÖSTERGESİ */
+/* GERÇEK BAĞLANTI GÖSTERGESİ */
 .live-badge{
   position:absolute;
   left:2vw;
@@ -69,22 +69,64 @@ header{
   gap:9px;
   padding:9px 13px;
   border:1px solid rgba(232,200,117,.55);
-  border-radius:30px;
-  background:rgba(10,9,5,.8);
+  border-radius:12px;
+  background:rgba(10,9,5,.85);
   color:#E8C875;
   font-size:clamp(12px,1vw,20px);
   font-weight:900;
-  letter-spacing:2px;
   box-shadow:0 0 12px rgba(232,200,117,.15);
+  max-width:25%;
 }
 
 .live-dot{
   width:11px;
   height:11px;
+  flex-shrink:0;
   border-radius:50%;
   background:#35e879;
   box-shadow:0 0 8px #35e879,0 0 16px #35e879;
   animation:liveBlink 1s infinite;
+}
+
+.live-info{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;
+}
+
+.live-status{
+  letter-spacing:1px;
+  line-height:1.15;
+}
+
+.live-meta{
+  font-size:clamp(9px,.65vw,13px);
+  font-weight:600;
+  color:#d3bb83;
+  letter-spacing:0;
+  white-space:nowrap;
+}
+
+.live-badge.offline{
+  border-color:#ff3333;
+  color:#ff5555;
+  box-shadow:0 0 12px rgba(255,51,51,.2);
+}
+
+.live-badge.offline .live-dot{
+  background:#ff3333;
+  box-shadow:0 0 10px #ff3333,0 0 16px #ff3333;
+}
+
+.live-badge.checking{
+  border-color:#E8C875;
+  color:#E8C875;
+}
+
+.live-badge.checking .live-dot{
+  background:#E8C875;
+  box-shadow:0 0 10px #E8C875;
 }
 
 @keyframes liveBlink{
@@ -408,6 +450,8 @@ footer{
     height:auto;
     min-height:110px;
     padding:12px 10px;
+    display:flex;
+    flex-direction:column;
   }
 
   .brand{
@@ -424,7 +468,10 @@ footer{
     transform:none;
     margin:0 auto 8px;
     width:max-content;
+    max-width:90%;
   }
+
+  .live-meta{font-size:10px}
 
   .clock{
     position:static;
@@ -450,9 +497,12 @@ footer{
 
 <header>
 
-  <div class="live-badge">
+  <div class="live-badge checking" id="liveBadge">
     <span class="live-dot"></span>
-    CANLI
+    <div class="live-info">
+      <span class="live-status" id="liveStatus">BAĞLANTI KONTROL EDİLİYOR</span>
+      <span class="live-meta" id="lastUpdate">Henüz güncellenmedi</span>
+    </div>
   </div>
 
   <div class="header-center">
@@ -505,7 +555,7 @@ const SUPABASE_URL =
 "https://hskoulicnsrdeqqdwagi.supabase.co";
 
 const SUPABASE_KEY =
-"sb_publishable_9ONcsJU94TGz4eo1ZQ4H_Q_a28u5dxK";
+"sb_publishable_9ONcsJU94TGz4eo1ZQ4H_a28u5dxK";
 
 const money = value => new Intl.NumberFormat("tr-TR",{
   style:"currency",
@@ -513,6 +563,7 @@ const money = value => new Intl.NumberFormat("tr-TR",{
   maximumFractionDigits:0
 }).format(value);
 
+/* SAAT */
 function clock(){
   document.getElementById("clock").textContent =
   new Date().toLocaleString("tr-TR",{
@@ -527,6 +578,34 @@ function clock(){
 
 clock();
 setInterval(clock,1000);
+
+/* BAĞLANTI DURUMU */
+let lastSuccessfulUpdate = null;
+
+function setConnectionStatus(online){
+  const badge=document.getElementById("liveBadge");
+  const status=document.getElementById("liveStatus");
+  const last=document.getElementById("lastUpdate");
+
+  if(online){
+    lastSuccessfulUpdate=new Date();
+
+    badge.classList.remove("offline","checking");
+    status.textContent="CANLI · FİYATLAR GÜNCEL";
+
+    last.textContent="Son güncelleme: "+
+      lastSuccessfulUpdate.toLocaleTimeString("tr-TR");
+  }else{
+    badge.classList.remove("checking");
+    badge.classList.add("offline");
+
+    status.textContent="BAĞLANTI YOK";
+
+    last.textContent=lastSuccessfulUpdate
+      ? "Son başarılı: "+lastSuccessfulUpdate.toLocaleTimeString("tr-TR")
+      : "Fiyat yenilemesi bekleniyor";
+  }
+}
 
 async function getTable(path){
   const response = await fetch(
@@ -723,8 +802,14 @@ async function updatePrices(){
 
     renderPrices();
 
+    /* BAŞARILI FİYAT ALINDI */
+    setConnectionStatus(true);
+
   }catch(error){
     console.error("Fiyat yükleme hatası:",error);
+
+    /* BAĞLANTI HATASI */
+    setConnectionStatus(false);
 
     const tbody=document.getElementById("prices");
     const tr=document.createElement("tr");
