@@ -58,6 +58,40 @@ header{
   background:linear-gradient(90deg,#c5a04d,transparent);
 }
 
+/* CANLI GÖSTERGESİ */
+.live-badge{
+  position:absolute;
+  left:2vw;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 13px;
+  border:1px solid rgba(232,200,117,.55);
+  border-radius:30px;
+  background:rgba(10,9,5,.8);
+  color:#E8C875;
+  font-size:clamp(12px,1vw,20px);
+  font-weight:900;
+  letter-spacing:2px;
+  box-shadow:0 0 12px rgba(232,200,117,.15);
+}
+
+.live-dot{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:#35e879;
+  box-shadow:0 0 8px #35e879,0 0 16px #35e879;
+  animation:liveBlink 1s infinite;
+}
+
+@keyframes liveBlink{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.25;transform:scale(.75)}
+}
+
 .owner-line{
   display:flex;
   align-items:center;
@@ -111,21 +145,16 @@ main{
   z-index:-2;
   inset:-45%;
   background:
-    radial-gradient(ellipse at 20% 25%,
-      rgba(255,205,75,.34),transparent 30%),
-    radial-gradient(ellipse at 75% 30%,
-      rgba(184,133,27,.32),transparent 34%),
-    radial-gradient(ellipse at 55% 80%,
-      rgba(255,225,135,.25),transparent 32%),
-    radial-gradient(ellipse at 10% 85%,
-      rgba(151,105,17,.28),transparent 30%),
-    linear-gradient(135deg,
-      #090805,#211805,#090805,#30200a,#090805);
+    radial-gradient(ellipse at 20% 25%,rgba(255,205,75,.34),transparent 30%),
+    radial-gradient(ellipse at 75% 30%,rgba(184,133,27,.32),transparent 34%),
+    radial-gradient(ellipse at 55% 80%,rgba(255,225,135,.25),transparent 32%),
+    radial-gradient(ellipse at 10% 85%,rgba(151,105,17,.28),transparent 30%),
+    linear-gradient(135deg,#090805,#211805,#090805,#30200a,#090805);
   filter:blur(24px);
   animation:liquidGold 16s ease-in-out infinite alternate;
 }
 
-/* SU ALTINDAKİ IŞIK HÜZMESİ */
+/* ALTIN IŞIK HÜZMESİ */
 .price-panel::after{
   content:"";
   position:absolute;
@@ -146,35 +175,17 @@ main{
   pointer-events:none;
 }
 
-/* ALTIN DALGALANMA */
 @keyframes liquidGold{
-  0%{
-    transform:translate(-7%, -5%) rotate(0deg) scale(1);
-  }
-  35%{
-    transform:translate(5%, 4%) rotate(8deg) scale(1.08);
-  }
-  70%{
-    transform:translate(-3%, 8%) rotate(-7deg) scale(1.12);
-  }
-  100%{
-    transform:translate(8%, -4%) rotate(5deg) scale(1.05);
-  }
+  0%{transform:translate(-7%,-5%) rotate(0deg) scale(1)}
+  35%{transform:translate(5%,4%) rotate(8deg) scale(1.08)}
+  70%{transform:translate(-3%,8%) rotate(-7deg) scale(1.12)}
+  100%{transform:translate(8%,-4%) rotate(5deg) scale(1.05)}
 }
 
-/* KAYAN IŞIK */
 @keyframes goldShimmer{
-  0%{
-    transform:translateX(-35%) rotate(-8deg);
-    opacity:.25;
-  }
-  50%{
-    opacity:.85;
-  }
-  100%{
-    transform:translateX(35%) rotate(8deg);
-    opacity:.25;
-  }
+  0%{transform:translateX(-35%) rotate(-8deg);opacity:.25}
+  50%{opacity:.85}
+  100%{transform:translateX(35%) rotate(8deg);opacity:.25}
 }
 
 table{
@@ -229,12 +240,14 @@ td:last-child{border-right:0}
   flex-wrap:wrap;
 }
 
+/* ŞAMPANYA ALTINI ÜRÜN İSİMLERİ */
 .name{
   font-weight:900;
-  color:#f5dda0;
+  color:#E8C875;
+  -webkit-text-fill-color:#E8C875;
   font-size:clamp(18px,1.65vw,34px);
   line-height:1.1;
-  text-shadow:0 2px 5px #000;
+  text-shadow:0 0 9px rgba(232,200,117,.28),0 2px 5px #000;
 }
 
 .sub{
@@ -245,6 +258,7 @@ td:last-child{border-right:0}
 
 /* ALIŞ FİYATLARI KIRMIZI */
 .buy-price{
+  display:inline-block;
   font-weight:900 !important;
   color:#ff3333 !important;
   -webkit-text-fill-color:#ff3333 !important;
@@ -255,12 +269,57 @@ td:last-child{border-right:0}
 
 /* SATIŞ FİYATLARI YEŞİL */
 .sell-price{
+  display:inline-block;
   font-weight:900 !important;
   color:#20e875 !important;
   -webkit-text-fill-color:#20e875 !important;
   white-space:nowrap;
   font-size:clamp(20px,1.9vw,39px);
   text-shadow:0 0 8px rgba(53,216,121,.35);
+}
+
+/* FİYAT YÜKSELİNCE YEŞİL PARLAMA */
+.flash-up{
+  animation:priceFlashUp 1.4s ease-out 1;
+}
+
+@keyframes priceFlashUp{
+  0%{
+    filter:brightness(1);
+    transform:scale(1);
+    text-shadow:0 0 8px rgba(53,216,121,.35);
+  }
+  35%{
+    filter:brightness(2);
+    transform:scale(1.07);
+    text-shadow:0 0 18px #35e879,0 0 30px #35e879;
+  }
+  100%{
+    filter:brightness(1);
+    transform:scale(1);
+  }
+}
+
+/* FİYAT DÜŞÜNCE KIRMIZI PARLAMA */
+.flash-down{
+  animation:priceFlashDown 1.4s ease-out 1;
+}
+
+@keyframes priceFlashDown{
+  0%{
+    filter:brightness(1);
+    transform:scale(1);
+    text-shadow:0 0 8px rgba(255,50,50,.35);
+  }
+  35%{
+    filter:brightness(2);
+    transform:scale(1.07);
+    text-shadow:0 0 18px #ff3333,0 0 30px #ff3333;
+  }
+  100%{
+    filter:brightness(1);
+    transform:scale(1);
+  }
 }
 
 .no-sale{
@@ -357,7 +416,15 @@ footer{
   }
 
   .brand::before,.brand::after{width:7%}
+
   .owner-line{flex-wrap:wrap;gap:12px}
+
+  .live-badge{
+    position:static;
+    transform:none;
+    margin:0 auto 8px;
+    width:max-content;
+  }
 
   .clock{
     position:static;
@@ -382,6 +449,12 @@ footer{
 <body>
 
 <header>
+
+  <div class="live-badge">
+    <span class="live-dot"></span>
+    CANLI
+  </div>
+
   <div class="header-center">
     <div class="brand">AYDER KUYUMCULUK</div>
     <div class="owner-line">
@@ -389,6 +462,7 @@ footer{
       <div class="phone">0536 410 37 00</div>
     </div>
   </div>
+
   <div class="clock" id="clock"></div>
 </header>
 
@@ -477,6 +551,8 @@ async function getTable(path){
 let latestProducts = null;
 let previousTrendPrices = null;
 let trendDirections = [0,0,0,0,0,0,0,0];
+let flashDirections = [0,0,0,0,0,0,0,0];
+let flashTimers = [];
 
 function getTrendPrices(p){
   return [
@@ -503,7 +579,15 @@ function arrow(index){
   return "";
 }
 
+function flashClass(index){
+  if(flashDirections[index] > 0) return "flash-up";
+  if(flashDirections[index] < 0) return "flash-down";
+  return "";
+}
+
 function row(name,sub,buy,sell,index,noSale=false){
+  const flash=flashClass(index);
+
   return `<tr>
     <td>
       <div class="product">
@@ -516,11 +600,13 @@ function row(name,sub,buy,sell,index,noSale=false){
         </div>
       </div>
     </td>
-    <td><span class="buy-price">${money(buy)}</span></td>
+    <td>
+      <span class="buy-price ${flash}">${money(buy)}</span>
+    </td>
     <td>
       ${noSale
         ? '<span class="no-sale">Güncelleniyor</span>'
-        : '<span class="sell-price">'+money(sell)+'</span>'
+        : '<span class="sell-price '+flash+'">'+money(sell)+'</span>'
       }
     </td>
   </tr>`;
@@ -541,6 +627,43 @@ function renderPrices(){
     row("Yarım Altın Kulplu","Adet fiyatı",p.handledHalfBuy,0,6,true),
     row("Çeyrek Altın Kulplu","Adet fiyatı",p.handledQuarterBuy,0,7,true)
   ].join("");
+}
+
+/* FİYAT DEĞİŞİMİNİ TESPİT ET */
+function checkPriceChanges(current){
+  if(previousTrendPrices===null){
+    previousTrendPrices=current.slice();
+    return;
+  }
+
+  current.forEach((price,index)=>{
+    const oldPrice=previousTrendPrices[index];
+
+    if(price>oldPrice){
+      trendDirections[index]=1;
+      flashDirections[index]=1;
+      resetFlash(index);
+    }
+    else if(price<oldPrice){
+      trendDirections[index]=-1;
+      flashDirections[index]=-1;
+      resetFlash(index);
+    }
+  });
+
+  previousTrendPrices=current.slice();
+}
+
+/* PARLAMA EFEKTİNİ KISA SÜRE SONRA SIFIRLA */
+function resetFlash(index){
+  if(flashTimers[index]){
+    clearTimeout(flashTimers[index]);
+  }
+
+  flashTimers[index]=setTimeout(()=>{
+    flashDirections[index]=0;
+    renderPrices();
+  },1400);
 }
 
 async function updatePrices(){
@@ -595,9 +718,8 @@ async function updatePrices(){
       handledFullBuy,handledHalfBuy,handledQuarterBuy
     };
 
-    if(previousTrendPrices===null){
-      previousTrendPrices=getTrendPrices(latestProducts);
-    }
+    /* OK VE PARLAMA KONTROLÜ */
+    checkPriceChanges(getTrendPrices(latestProducts));
 
     renderPrices();
 
@@ -620,32 +742,9 @@ async function updatePrices(){
   }
 }
 
-/* HER 5 SANİYEDE FİYAT YÖNÜNÜ KONTROL ET */
-function comparePrices(){
-  if(!latestProducts || previousTrendPrices===null) return;
-
-  const current=getTrendPrices(latestProducts);
-
-  current.forEach((price,index)=>{
-    const oldPrice=previousTrendPrices[index];
-
-    if(price>oldPrice){
-      trendDirections[index]=1;
-    }else if(price<oldPrice){
-      trendDirections[index]=-1;
-    }
-    /* Fiyat değişmezse son okun yönü korunur */
-  });
-
-  previousTrendPrices=current.slice();
-  renderPrices();
-}
-
 /* BAŞLANGIÇ */
 updatePrices();
-
 setInterval(updatePrices,5000);
-setInterval(comparePrices,5000);
 </script>
 
 </body>
