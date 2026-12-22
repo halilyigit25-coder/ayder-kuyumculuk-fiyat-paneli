@@ -8,7 +8,6 @@
 
 <style>
 *{box-sizing:border-box}
-
 html,body{width:100%;height:100%;margin:0}
 
 body{
@@ -282,7 +281,6 @@ td:last-child{border-right:0}
   flex-wrap:wrap;
 }
 
-/* ŞAMPANYA ALTINI ÜRÜN İSİMLERİ */
 .name{
   font-weight:900;
   color:#E8C875;
@@ -298,7 +296,6 @@ td:last-child{border-right:0}
   margin-top:3px;
 }
 
-/* ALIŞ FİYATLARI KIRMIZI */
 .buy-price{
   display:inline-block;
   font-weight:900 !important;
@@ -309,7 +306,6 @@ td:last-child{border-right:0}
   text-shadow:0 0 8px rgba(255,50,50,.35);
 }
 
-/* SATIŞ FİYATLARI YEŞİL */
 .sell-price{
   display:inline-block;
   font-weight:900 !important;
@@ -320,7 +316,6 @@ td:last-child{border-right:0}
   text-shadow:0 0 8px rgba(53,216,121,.35);
 }
 
-/* FİYAT YÜKSELİNCE YEŞİL PARLAMA */
 .flash-up{
   animation:priceFlashUp 1.4s ease-out 1;
 }
@@ -342,7 +337,6 @@ td:last-child{border-right:0}
   }
 }
 
-/* FİYAT DÜŞÜNCE KIRMIZI PARLAMA */
 .flash-down{
   animation:priceFlashDown 1.4s ease-out 1;
 }
@@ -370,7 +364,6 @@ td:last-child{border-right:0}
   font-size:clamp(16px,1.4vw,29px);
 }
 
-/* YÜKSELİŞ VE DÜŞÜŞ OKLARI */
 .trend-arrow{
   display:inline-block;
   font-size:clamp(21px,2vw,39px);
@@ -554,8 +547,9 @@ Güncel fiyatlar otomatik yenilenir · Ayder Kuyumculuk
 const SUPABASE_URL =
 "https://hskoulicnsrdeqqdwagi.supabase.co";
 
+/* DÜZELTİLMİŞ DOĞRU SUPABASE ANAHTARI */
 const SUPABASE_KEY =
-"sb_publishable_9ONcsJU94TGz4eo1ZQ4H_a28u5dxK";
+"sb_publishable_9ONcsJU94TGz4eo1ZQ4H_Q_a28u5dxK";
 
 const money = value => new Intl.NumberFormat("tr-TR",{
   style:"currency",
