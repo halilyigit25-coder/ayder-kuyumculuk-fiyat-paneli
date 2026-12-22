@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -9,11 +8,7 @@
 <style>
 *{box-sizing:border-box}
 
-html,body{
-  width:100%;
-  height:100%;
-  margin:0;
-}
+html,body{width:100%;height:100%;margin:0}
 
 body{
   background:#080808;
@@ -34,10 +29,7 @@ header{
   background:linear-gradient(90deg,#080808,#17130a,#080808);
 }
 
-.header-center{
-  width:100%;
-  text-align:center;
-}
+.header-center{width:100%;text-align:center}
 
 .brand{
   display:flex;
@@ -148,11 +140,7 @@ td{
 
 td:last-child{border-right:0}
 
-.product{
-  display:flex;
-  align-items:center;
-  text-align:left;
-}
+.product{display:flex;align-items:center;text-align:left}
 
 .name-line{
   display:flex;
@@ -174,22 +162,24 @@ td:last-child{border-right:0}
   margin-top:3px;
 }
 
-/* ALIŞ FİYATI KIRMIZI */
+/* ALIŞ FİYATLARI KIRMIZI */
 .buy-price{
-  font-weight:900;
-  color:#ff5555;
+  font-weight:900 !important;
+  color:#ff3333 !important;
+  -webkit-text-fill-color:#ff3333 !important;
   white-space:nowrap;
   font-size:clamp(20px,1.9vw,39px);
-  text-shadow:0 0 8px rgba(255,50,50,.18);
+  text-shadow:0 0 8px rgba(255,50,50,.35);
 }
 
-/* SATIŞ FİYATI YEŞİL */
+/* SATIŞ FİYATLARI YEŞİL */
 .sell-price{
-  font-weight:900;
-  color:#35d879;
+  font-weight:900 !important;
+  color:#20e875 !important;
+  -webkit-text-fill-color:#20e875 !important;
   white-space:nowrap;
   font-size:clamp(20px,1.9vw,39px);
-  text-shadow:0 0 8px rgba(53,216,121,.18);
+  text-shadow:0 0 8px rgba(53,216,121,.35);
 }
 
 .no-sale{
@@ -208,12 +198,14 @@ td:last-child{border-right:0}
 }
 
 .trend-up{
-  color:#35e879;
+  color:#35e879 !important;
+  -webkit-text-fill-color:#35e879 !important;
   text-shadow:0 0 10px rgba(53,232,121,.65);
 }
 
 .trend-down{
-  color:#ff3333;
+  color:#ff3333 !important;
+  -webkit-text-fill-color:#ff3333 !important;
   text-shadow:0 0 10px rgba(255,51,51,.65);
 }
 
@@ -284,7 +276,6 @@ footer{
   }
 
   .brand::before,.brand::after{width:7%}
-
   .owner-line{flex-wrap:wrap;gap:12px}
 
   .clock{
@@ -339,7 +330,6 @@ footer{
 </section>
 
 <aside class="video-panel">
-
   <video class="video-bg" autoplay muted loop playsinline preload="auto">
     <source src="./reklam.mp4" type="video/mp4">
   </video>
@@ -347,7 +337,6 @@ footer{
   <video class="video-main" autoplay muted loop playsinline preload="auto">
     <source src="./reklam.mp4" type="video/mp4">
   </video>
-
 </aside>
 
 </main>
@@ -360,7 +349,8 @@ Güncel fiyatlar otomatik yenilenir · Ayder Kuyumculuk
 const SUPABASE_URL =
 "https://hskoulicnsrdeqqdwagi.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable_9ONcsJU94TGz4eo1ZQ4H_Q_a28u5dxK";
+const SUPABASE_KEY =
+"sb_publishable_9ONcsJU94TGz4eo1ZQ4H_Q_a28u5dxK";
 
 const money = value => new Intl.NumberFormat("tr-TR",{
   style:"currency",
@@ -402,10 +392,22 @@ async function getTable(path){
   return await response.json();
 }
 
-/* SON FİYATLAR VE TREND TAKİBİ */
 let latestProducts = null;
 let previousTrendPrices = null;
 let trendDirections = [0,0,0,0,0,0,0,0];
+
+function getTrendPrices(p){
+  return [
+    p.braceletSell,
+    p.fullSell,
+    p.halfSell,
+    p.quarterSell,
+    p.has24Sell,
+    p.handledFullBuy,
+    p.handledHalfBuy,
+    p.handledQuarterBuy
+  ];
+}
 
 function arrow(index){
   if(trendDirections[index] > 0){
@@ -511,6 +513,11 @@ async function updatePrices(){
       handledFullBuy,handledHalfBuy,handledQuarterBuy
     };
 
+    /* İlk fiyat geldiğinde 5 dakikalık karşılaştırmanın başlangıcını kaydet */
+    if(previousTrendPrices===null){
+      previousTrendPrices=getTrendPrices(latestProducts);
+    }
+
     renderPrices();
 
   }catch(error){
@@ -532,29 +539,11 @@ async function updatePrices(){
   }
 }
 
-/* BEŞ DAKİKALIK FİYAT KARŞILAŞTIRMASI */
+/* BEŞ DAKİKALIK KARŞILAŞTIRMA */
 function comparePrices(){
-  if(!latestProducts) return;
+  if(!latestProducts || previousTrendPrices===null) return;
 
-  const p=latestProducts;
-
-  /* Normal ürünlerde satış, kulplu ürünlerde alış */
-  const current=[
-    p.braceletSell,
-    p.fullSell,
-    p.halfSell,
-    p.quarterSell,
-    p.has24Sell,
-    p.handledFullBuy,
-    p.handledHalfBuy,
-    p.handledQuarterBuy
-  ];
-
-  /* İlk ölçüm sadece başlangıç fiyatını kaydeder */
-  if(previousTrendPrices===null){
-    previousTrendPrices=current.slice();
-    return;
-  }
+  const current=getTrendPrices(latestProducts);
 
   current.forEach((price,index)=>{
     const oldPrice=previousTrendPrices[index];
@@ -574,10 +563,7 @@ function comparePrices(){
 
 updatePrices();
 
-/* Fiyat ekranı 5 saniyede bir yenilenir */
 setInterval(updatePrices,5000);
-
-/* Ok yönleri 5 dakikada bir karşılaştırılır */
 setInterval(comparePrices,300000);
 </script>
 
