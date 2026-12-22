@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -392,6 +393,7 @@ async function getTable(path){
   return await response.json();
 }
 
+/* SON FİYATLAR VE TREND TAKİBİ */
 let latestProducts = null;
 let previousTrendPrices = null;
 let trendDirections = [0,0,0,0,0,0,0,0];
@@ -513,7 +515,7 @@ async function updatePrices(){
       handledFullBuy,handledHalfBuy,handledQuarterBuy
     };
 
-    /* İlk fiyat geldiğinde 5 dakikalık karşılaştırmanın başlangıcını kaydet */
+    /* İlk başarılı fiyat yüklemesinde başlangıç değerlerini kaydet */
     if(previousTrendPrices===null){
       previousTrendPrices=getTrendPrices(latestProducts);
     }
@@ -539,7 +541,7 @@ async function updatePrices(){
   }
 }
 
-/* BEŞ DAKİKALIK KARŞILAŞTIRMA */
+/* HER 5 SANİYEDE FİYAT YÖNÜNÜ KONTROL ET */
 function comparePrices(){
   if(!latestProducts || previousTrendPrices===null) return;
 
@@ -552,19 +554,22 @@ function comparePrices(){
       trendDirections[index]=1;
     }else if(price<oldPrice){
       trendDirections[index]=-1;
-    }else{
-      trendDirections[index]=0;
     }
+    /* Fiyat değişmezse son okun yönü korunur */
   });
 
   previousTrendPrices=current.slice();
   renderPrices();
 }
 
+/* BAŞLANGIÇ */
 updatePrices();
 
+/* Fiyatlar 5 saniyede bir güncellenir */
 setInterval(updatePrices,5000);
-setInterval(comparePrices,300000);
+
+/* Oklar da 5 saniyede bir kontrol edilir */
+setInterval(comparePrices,5000);
 </script>
 
 </body>
